@@ -1,0 +1,103 @@
+{
+ "frame_N": {
+  "independent": 4879804,
+  "published": 4879804,
+  "ok": true
+ },
+ "sample_with_tape": 14732,
+ "sol_spent": {
+  "independent": 96694584.55383685,
+  "published": 96694584.55383685,
+  "ok": true
+ },
+ "fees": {
+  "independent": 2125421.1212229477,
+  "published": 2125421.1212229477,
+  "ok": true
+ },
+ "flow_balances": {
+  "independent": 10372590.256517809,
+  "published": 10372590.256517809,
+  "ok": true
+ },
+ "insiders_equal_parts": {
+  "independent": 5221570.303548258,
+  "published": 5221570.303548258,
+  "ok": true
+ },
+ "all_net_equals_minus_costs_and_other": {
+  "independent": -4394487.785653494,
+  "published": -4394487.785653493,
+  "ok": true
+ },
+ "census_sssssDdM_realized": {
+  "independent": 1316.671619266,
+  "published": 1316.672972062266,
+  "ok": true
+ },
+ "census_sssssDdM_net_vs_realized": {
+  "net": 1483.2110428124363,
+  "realized": 1316.671619266
+ },
+ "census_winners_per_30d": {
+  "independent": 32344.350228601987,
+  "published": 32344.350228601987,
+  "ok": true
+ },
+ "census_losers_per_30d": {
+  "independent": -52092.76581965123,
+  "published": -52092.76581965123,
+  "ok": true
+ },
+ "top1_share": {
+  "independent": 0.1492854024413262,
+  "published": 0.1492854024413262,
+  "ok": true
+ },
+ "dec_ssssswdk_per_day_before_failed": {
+  "independent": 152.75747979933334,
+  "published": 149.1301887200476,
+  "ok": true
+ },
+ "insider_sells": {
+  "independent": 67,
+  "published": 67,
+  "ok": true
+ },
+ "insider_buys": {
+  "independent": 0,
+  "published": 0,
+  "ok": true
+ },
+ "insider_sol_received": {
+  "independent": 306.166573888,
+  "published": 306.166573888,
+  "ok": true
+ },
+ "insider_supply_share": {
+  "independent": 0.362401030771573,
+  "published": 0.362401030771573,
+  "ok": true
+ },
+ "oct_81-91% within 400 ms": {
+  "found_in_report": true
+ },
+ "oct_margin 1.5-2.7%": {
+  "found_in_report": true
+ },
+ "oct_win rate 39-42%": {
+  "found_in_report": true
+ },
+ "oct_copy +1.35% if it wins every race": {
+  "found_in_report": true
+ },
+ "oct_copy -1.2% at 50 ms": {
+  "found_in_report": true
+ },
+ "oct_exit 0.80-0.93": {
+  "found_in_report": true
+ },
+ "oct_1-30 minutes old": {
+  "found_in_report": true
+ }
+}

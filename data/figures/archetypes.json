@@ -1,0 +1,93 @@
+{
+ "rows": [
+  {
+   "archetype": "creator_linked_bundler",
+   "label": "Creator-linked and bundlers",
+   "kind": "insider",
+   "net_sol": 1329755.7629947718,
+   "lo": 902339.9282156235,
+   "hi": 1887992.7909220976,
+   "clusters": 1613,
+   "share_positive": 0.5418474892,
+   "return_on_spent": 0.1346401446
+  },
+  {
+   "archetype": "arb",
+   "label": "Arbitrage bots",
+   "kind": "bot",
+   "net_sol": 581.7742034724,
+   "lo": -799.5172770597,
+   "hi": 2064.4498816274,
+   "clusters": 21,
+   "share_positive": 0.4761904762,
+   "return_on_spent": 0.0063541642
+  },
+  {
+   "archetype": "sniper",
+   "label": "Sniper bots",
+   "kind": "bot",
+   "net_sol": -71521.2080026193,
+   "lo": -209830.5680878483,
+   "hi": 25702.6338387706,
+   "clusters": 274,
+   "share_positive": 0.4051094891,
+   "return_on_spent": -0.1062615923
+  },
+  {
+   "archetype": "copy_trader",
+   "label": "Copy-trading bots",
+   "kind": "bot",
+   "net_sol": 52.2500997586,
+   "lo": -671.2208860173,
+   "hi": 911.7380735904,
+   "clusters": 12,
+   "share_positive": 0.4166666667,
+   "return_on_spent": 0.0053465464
+  },
+  {
+   "archetype": "momentum_scalper",
+   "label": "Momentum scalper bots",
+   "kind": "bot",
+   "net_sol": -265714.0158489094,
+   "lo": -433061.5532817802,
+   "hi": -82961.6623651691,
+   "clusters": 4216,
+   "share_positive": 0.2938804554,
+   "return_on_spent": -0.0183739432
+  },
+  {
+   "archetype": "other",
+   "label": "Other active traders",
+   "kind": "trader",
+   "net_sol": -489996.9680827947,
+   "lo": -611398.9520259454,
+   "hi": -357953.6233633274,
+   "clusters": 4167,
+   "share_positive": 0.2591792657,
+   "return_on_spent": -0.0548632843
+  },
+  {
+   "archetype": "small_unlabelled",
+   "label": "Everyone else (retail, occasional wallets)",
+   "kind": "trader",
+   "net_sol": -4897645.381017173,
+   "lo": -5710463.206243722,
+   "hi": -4208054.211009417,
+   "clusters": 279495,
+   "share_positive": 0.2618723054,
+   "return_on_spent": -0.0781733061
+  }
+ ],
+ "meta": [
+  {
+   "label": "build_pub_data.py",
+   "value": "\"\"\"Publication data for \"Who takes the money on pump.fun\": one JSON file per chart, {rows, meta}, built from H115 / H116 results.\n\n  python build_pub_data.py   -> ./raw/bot_study/pub/*.json\nEvery file carries this script's own text in meta, so readers can see how each number was made.\n\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport pathlib\n\nimport pandas as pd\n\nROOT = pathlib.Path(\".\")\nDATA = pathlib.Path(\"./raw\")\nOUT = DATA / \"bot_study\" / \"pub\"\nCODE = pathlib.Path(__file__).read_text(encoding=\"utf-8\")\nH115 = json.loads((ROOT / \"docs/research/bot_extraction/results/h115_results.json\").read_text())\nH116 = json.loads((ROOT / \"docs/research/bot_study/results/h116_results.json\").read_text())\nCEN = json.loads((ROOT / \"docs/research/bot_study/results/h116_census.json\").read_text())\n\n\ndef write(name: str, rows: list[dict], inputs: str) -> None:\n    meta = [{\"label\": \"build_pub_data.py\", \"value\": CODE, \"type\": \"code\", \"lang\": \"python\"}, {\"label\": \"Input\", \"value\": inputs}]\n    (OUT / f\"{name}.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta}, indent=1))\n\n\ndef main() -> None:\n    OUT.mkdir(parents=True, exist_ok=True)\n    e = H115[\"ecosystem\"]\n    write(\"ecosystem\", [\n        {\"metric\": \"sol_spent\", \"label\": \"SOL put in by all traders\", \"sol\": e[\"sol_spent\"], \"lo\": e[\"sol_spent_ci\"][0], \"hi\": e[\"sol_spent_ci\"][1]},\n        {\"metric\": \"all_net\", \"label\": \"All traders together, net\", \"sol\": e[\"all_traders_net_sol\"], \"lo\": e[\"all_traders_net_sol_ci\"][0], \"hi\": e[\"all_traders_net_sol_ci\"][1]},\n        {\"metric\": \"fees\", \"label\": \"Curve and pool fees\", \"sol\": e[\"curve_pool_fees\"], \"lo\": e[\"curve_pool_fees_ci\"][0], \"hi\": e[\"curve_pool_fees_ci\"][1]},\n        {\"metric\": \"network\", \"label\": \"Priority fees, base fees and tips\", \"sol\": e[\"priority_base_tips\"], \"lo\": e[\"priority_base_tips_ci\"][0], \"hi\": e[\"priority_base_tips_ci\"][1]},\n        {\"metric\": \"bots_net\", \"label\": \"Bots as a group, net\", \"sol\": e[\"bots_net_sol\"], \"lo\": e[\"bots_net_sol_ci\"][0], \"hi\": e[\"bots_net_sol_ci\"][1]},\n        {\"metric\": \"launches\", \"label\": \"SOL-quoted launches in the window\", \"sol\": e[\"frame_N\"], \"lo\": None, \"hi\": None},\n    ], \"H115 results (h115_results.json): 14,732 random launches, 2026-05-31 to 10-30, first 17 minutes, scaled to 4,879,804 launches; 95 % bootstrap intervals\")\n    # Insiders, from the ledger (D2/D3 of the audit): creators' own positions; large sales (>= 1 % of supply) of tokens the\n    # seller never bought; minus what the launch-block \"feeder\" wallets paid for supply they passed on (non-creator buyers in the\n    # creation slot that sold < 5 % of what they bought, largest first, up to the tokens the launch's received-supply sellers sold).\n    L = pd.read_parquet(DATA / \"bot_extraction/ledger.parquet\", columns=[\"mint\", \"user\", \"tok_in\", \"tok_out\", \"unbought_tok\", \"net_joint\", \"in_create_slot\", \"is_creator\"])\n    M = pd.read_parquet(DATA / \"bot_extraction/mints.parquet\").set_index(\"mint\")\n    L[\"w\"] = L[\"mint\"].map(M[\"w\"]); L[\"sn\"] = L[\"net_joint\"] * L[\"w\"]\n    recv = (L[\"tok_out\"] > 0) & (L[\"unbought_tok\"] >= 0.5 * L[\"tok_out\"]) & ~L[\"is_creator\"]\n    large = recv & (L[\"unbought_tok\"] >= 0.01 * 1e15)\n    U = L[recv].groupby(\"mint\")[\"unbought_tok\"].sum()\n    cand = L[L[\"in_create_slot\"] & ~L[\"is_creator\"] & ~recv & (L[\"tok_out\"] < 0.05 * L[\"tok_in\"]) & L[\"mint\"].isin(U.index)].sort_values([\"mint\", \"tok_in\"], ascending=[True, False]).copy()\n    cand[\"cum\"] = cand.groupby(\"mint\")[\"tok_in\"].cumsum()\n    feeders = cand[cand[\"cum\"] <= 1.02 * cand[\"mint\"].map(U)]\n    is_feeder = L.index.isin(feeders.index)\n    creator = float(L.loc[L[\"is_creator\"], \"sn\"].sum()); recv_large = float(L.loc[large, \"sn\"].sum()); recv_small = float(L.loc[recv & ~large, \"sn\"].sum())\n    feed = float(L.loc[is_feeder, \"sn\"].sum())\n    traded = float(L.loc[~L[\"is_creator\"] & ~recv & ~is_feeder, \"sn\"].sum())\n    fees, network = e[\"curve_pool_fees\"], e[\"priority_base_tips\"]\n    insiders = creator + recv_large + feed\n    other = -traded - insiders - recv_small - fees - network\n    write(\"flow\", [\n        {\"step\": \"source\", \"label\": \"Net loss of ordinary trading positions\", \"sol\": -traded},\n        {\"step\": \"insiders\", \"label\": \"Insiders: creators and large sales of off-market supply\", \"sol\": insiders},\n        {\"step\": \"small_transfers\", \"label\": \"Small token transfers sold (airdrops and the like)\", \"sol\": recv_small},\n        {\"step\": \"fees\", \"label\": \"Trading fees (protocol, creator and pool)\", \"sol\": fees},\n        {\"step\": \"network\", \"label\": \"Priority fees, base fees and tips\", \"sol\": network},\n        {\"step\": \"other\", \"label\": \"Other (valuation of leftover tokens, migration, rounding)\", \"sol\": other},\n        {\"step\": \"part_creators\", \"label\": \"of which: coin creators' own positions\", \"sol\": creator},\n        {\"step\": \"part_large_received\", \"label\": \"of which: sales of >= 1 % of a coin's supply never bought by the seller\", \"sol\": recv_large},\n        {\"step\": \"part_feeders\", \"label\": \"of which: what launch-block feeder wallets paid for that supply\", \"sol\": feed},\n    ], \"H115 ledger (joint valuation of tokens still held, audit fix D2) and ecosystem costs; insider parts as defined in the code; 'other' balances the two sides\")\n    names = {\"creator_linked_bundler\": \"Creator-linked and bundlers\", \"momentum_scalper\": \"Momentum scalper bots\", \"sniper\": \"Sniper bots\", \"arb\": \"Arbitrage bots\",\n             \"copy_trader\": \"Copy-trading bots\", \"other\": \"Other active traders\", \"small_unlabelled\": \"Everyone else (retail, occasional wallets)\"}\n    kind = {\"creator_linked_bundler\": \"insider\", \"momentum_scalper\": \"bot\", \"sniper\": \"bot\", \"arb\": \"bot\", \"copy_trader\": \"bot\", \"other\": \"trader\", \"small_unlabelled\": \"trader\"}\n    arch = []\n    for k, v in H115[\"archetypes\"].items():\n        arch.append({\"archetype\": k, \"label\": names[k], \"kind\": kind[k], \"net_sol\": v[\"net_sol\"], \"lo\": v[\"net_sol_ci\"][0], \"hi\": v[\"net_sol_ci\"][1],\n                     \"clusters\": v[\"clusters\"], \"share_positive\": v[\"share_positive\"], \"return_on_spent\": v[\"return_on_spent\"]})\n    write(\"archetypes\", arch, \"H115 archetypes (operator clusters with >= 5 sampled launches; 'everyone else' = fewer), scaled net SOL with 95 % intervals\")\n    c2 = CEN[\"c2\"]\n    W = pd.read_parquet(DATA / \"bot_study\" / \"census_wallets.parquet\")\n    bots = W[W[\"archetype\"].isin([\"arb\", \"sniper\", \"copy_trader\", \"momentum_scalper\"]) & (W[\"positions\"] >= 20)]\n    d = c2[\"census_days\"]\n    losers = float(bots.loc[bots[\"net\"] <= 0, \"net\"].sum() * 30 / d)\n    write(\"census_bots\", [\n        {\"measure\": \"winners\", \"label\": \"Winning bots, combined profit\", \"wallets\": int((bots[\"net\"] > 0).sum()), \"sol_per_30d\": c2[\"gross_positive_per_30d\"]},\n        {\"measure\": \"losers\", \"label\": \"Losing bots, combined loss\", \"wallets\": int((bots[\"net\"] <= 0).sum()), \"sol_per_30d\": losers},\n        {\"measure\": \"net\", \"label\": \"All bots together\", \"wallets\": int(len(bots)), \"sol_per_30d\": c2[\"net_per_30d\"]},\n    ], \"H116 census: every bonding-curve trade on non-mayhem SOL coins created 2026-11-10 to 17 and 11-22 to 24 (9.2 days), bot wallets with >= 20 positions, per 30 days\")\n    s = bots.sort_values(\"net\", ascending=False)[\"net\"]\n    pos = s[s > 0].sum()\n    write(\"concentration\", [{\"k\": k, \"label\": f\"Top {k}\", \"share\": float(s.head(k).sum() / pos)} for k in (1, 10, 100)] +\n          [{\"k\": int((s > 0).sum()), \"label\": \"All winners\", \"share\": 1.0}], \"H116 census: share of the winning bots' combined profit taken by the top k bot wallets\")\n    rows = []\n    for a, w in H116[\"wallets\"].items():\n        s3, s2 = w[\"s3_december\"], w[\"s2_census\"]\n        if not s3.get(\"txs\") or s3[\"txs\"] < 100:\n            continue\n        lo = s3[\"pnl_excl_top10_per_day\"] if a.startswith(\"MriyaNN8\") else None\n        rows.append({\"wallet\": a[:8] + \"\u2026\", \"address\": a, \"named_by\": {\"P\": \"the post\", \"P+O\": \"the post\", \"R\": \"a reply\", \"O\": \"earlier study\", \"F-sssss\": \"sssss family\", \"F-jmemeh\": \"jmemeh look-alike\"}[w[\"group\"]],\n                     \"sol_per_day\": s3[\"pnl_after_failed_per_day\"], \"sol_per_day_low\": lo, \"venue\": \"pools (atomic arbitrage)\" if a.startswith(\"MriyaNN8\") else (\"bonding curves, non-SOL quotes\" if a.startswith(\"nnnahsyR\") else \"bonding curves\"),\n                     \"transactions_3d\": s3[\"txs\"], \"swept_out_3d\": -s3[\"transfers_out\"], \"nov_net_per_30d\": None if s2.get(\"absent\") else s2.get(\"net_per_30d\")})\n    rows.sort(key=lambda r: -r[\"sol_per_day\"])\n    write(\"named_bots\", rows, \"H116: every landed transaction of each wallet 2026-12-14 to 12-17 UTC (Helius), SOL change over trading transactions after estimated failed-tx fees; MriyaNN8 low end leaves out its 10 largest transactions\")\n    L = pd.read_parquet(DATA / \"bot_extraction\" / \"ledger.parquet\", columns=[\"mint\", \"user\", \"sol_out\", \"sol_in\", \"tok_in\", \"tok_out\", \"n_sells\", \"n_buys\", \"net_joint\"])  # noqa\n    x = L[(L[\"user\"] == \"B4pQjVCLYEk92e8wD4FMUUkNronat3hkHprxHivxN9Vk\") & (L[\"mint\"] == \"FdWGFhPwMU1mfuwY281JUACeiSguRRWkFY4T4EBbpump\")].iloc[0]\n    # the wallet that fed it, traced on-chain (received_supply_check.json): 3PBW9KPf\u2026 transferred the tokens\n    F = L[(L[\"user\"].str.startswith(\"3PBW9KPf\")) & (L[\"mint\"] == \"FdWGFhPwMU1mfuwY281JUACeiSguRRWkFY4T4EBbpump\")].iloc[0]\n    write(\"insider_example\", [\n        {\"metric\": \"supply_share_sold\", \"label\": \"Share of the coin's supply sold\", \"value\": float(x[\"tok_out\"] / 1e15)},\n        {\"metric\": \"sol_received\", \"label\": \"SOL received\", \"value\": float(x[\"sol_out\"])},\n        {\"metric\": \"sells\", \"label\": \"Sell transactions\", \"value\": int(x[\"n_sells\"])},\n        {\"metric\": \"buys\", \"label\": \"Buys of that coin by this wallet\", \"value\": int(x[\"n_buys\"])},\n        {\"metric\": \"minutes\", \"label\": \"Window (minutes after creation)\", \"value\": 17},\n        {\"metric\": \"feeder_share\", \"label\": \"Share of supply the feeder wallet bought in the creation block\", \"value\": float(F[\"tok_in\"] / 1e15)},\n        {\"metric\": \"feeder_sol\", \"label\": \"SOL the feeder wallet paid for it\", \"value\": float(F[\"sol_in\"])},\n        {\"metric\": \"traced_same_pattern\", \"label\": \"Of the 10 largest such sales traced on-chain, how many followed the same route\", \"value\": 9},\n    ], \"H115 ledger: one sampled launch (FdWGFhPw\u2026pump) and one seller (B4pQjVCL\u2026) that sold tokens it never bought, on PumpSwap, within 17 minutes of the coin's creation\")\n    write(\"family_mechanics\", [\n        {\"metric\": \"follow_share_lo\", \"label\": \"Buys that follow another buy within 400 ms (low)\", \"value\": 0.81},\n        {\"metric\": \"follow_share_hi\", \"label\": \"Buys that follow another buy within 400 ms (high)\", \"value\": 0.91},\n        {\"metric\": \"margin_lo\", \"label\": \"Margin on turnover (low)\", \"value\": 0.015},\n        {\"metric\": \"margin_hi\", \"label\": \"Margin on turnover (high)\", \"value\": 0.027},\n        {\"metric\": \"win_rate_lo\", \"label\": \"Winning trades (low)\", \"value\": 0.39},\n        {\"metric\": \"win_rate_hi\", \"label\": \"Winning trades (high)\", \"value\": 0.42},\n        {\"metric\": \"copy_50ms\", \"label\": \"A copy 50 ms behind, return on turnover\", \"value\": -0.012},\n        {\"metric\": \"copy_0ms\", \"label\": \"A copy that wins every race, return on turnover\", \"value\": 0.0135},\n        {\"metric\": \"exit_prob_lo\", \"label\": \"Exit within one slot after a family bot dumps >= 1.4 % of reserve (low)\", \"value\": 0.80},\n        {\"metric\": \"exit_prob_hi\", \"label\": \"Exit within one slot after a family bot dumps >= 1.4 % of reserve (high)\", \"value\": 0.93},\n    ], \"October 2026 two-day tape study of the sssss bot family (SSSSS_FAMILY_CASE_STUDY.md, omega_research workspace): 1.61 M + 0.43 M curve events\")\n    print(\"written\", sorted(p.name for p in OUT.glob(\"*.json\")))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Input",
+   "value": "H115 archetypes (operator clusters with >= 5 sampled launches; 'everyone else' = fewer), scaled net SOL with 95 % intervals"
+  }
+ ]
+}

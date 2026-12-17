@@ -1,0 +1,345 @@
+{
+ "checked": [
+  {
+   "mint": "FdWGFhPwMU1mfuwY281JUACeiSguRRWkFY4T4EBbpump",
+   "seller": "B4pQjVCLYEk92e8wD4FMUUkNronat3hkHprxHivxN9Vk",
+   "tape_tokens_sold": 362401030771573.0,
+   "tape_sol_out": 306.166573888,
+   "chain_sol_from_sells": 306.15820522799993,
+   "txs_read": 69,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 362401030771573.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "3PBW9KPfUNe5z3xDPy1vDwJewrTrrGmmuxeuwqPwTxEK",
+   "source_is_creator": false,
+   "sample_net_sol": 306.156691388
+  },
+  {
+   "mint": "F79Xd2SRYTFF4j5ZW1C5pHzX61PkvcXDGmuvEj6xpump",
+   "seller": "2acLWuG8Ly332JmxaPuNdb3p8RwiUdsaWTJe1yGS4sBE",
+   "tape_tokens_sold": 430303004669992.0,
+   "tape_sol_out": 294.773852533,
+   "chain_sol_from_sells": 294.769361613,
+   "txs_read": 106,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 430303004669992.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "3o6TRe19iyySkQFwWEUDnu46oQpx4nMdGGp6ZPhEXzee",
+   "source_is_creator": false,
+   "sample_net_sol": 294.767287533
+  },
+  {
+   "mint": "3DJw5VVicu2NyGoJcqT1MgbHMSH21NPDhtPJmFPnpump",
+   "seller": "n1axAQJWPCMfzUNMSQRkfgNFD3bvBN72DhqNmRjY354",
+   "tape_tokens_sold": 418051332270222.0,
+   "tape_sol_out": 267.075376109,
+   "chain_sol_from_sells": 267.061923343,
+   "txs_read": 107,
+   "tokens_in_by_kind": {
+    "bought": 187067760103.0,
+    "created": 0.0,
+    "transfer": 0.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": null,
+   "source_is_creator": null,
+   "sample_net_sol": 266.972347167
+  },
+  {
+   "mint": "2WXCWg6wt4eYUoGmXq3U39cFcALBfoiknVGKKWyapump",
+   "seller": "FAnYcgYPasoLWQshrsbkEdZ5WYKKLTLKaDVEB2w7yAe",
+   "tape_tokens_sold": 421650159336583.0,
+   "tape_sol_out": 252.276117107,
+   "chain_sol_from_sells": 252.27069844699992,
+   "txs_read": 49,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 421650159336583.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "5FjSg4Dh27ffs16itvgA4ymXiouNqFgF2PdMueuyRYHh",
+   "source_is_creator": false,
+   "sample_net_sol": 252.269184607
+  },
+  {
+   "mint": "5KXPDr9GfYo5XepA1HsT9Sxcu5qBcsr3TJVdn4M4pump",
+   "seller": "J9vM6P7PDkbC9apzUp3DMY8HZRTbe8Mf3YLd5K57cD9j",
+   "tape_tokens_sold": 437529485447756.0,
+   "tape_sol_out": 245.411360189,
+   "chain_sol_from_sells": 245.40151652900005,
+   "txs_read": 82,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 437529485447756.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "7KKTeQFcbFb4L9ZYtPk64x6YGrZ2NafmtKY3N6s4izd2",
+   "source_is_creator": false,
+   "sample_net_sol": 245.400002689
+  },
+  {
+   "mint": "3QhQRBRwQRkpWyXQhaqbqxrMcFWHdnWtoKnKaTtHpump",
+   "seller": "D3q6pZDTrwXF6CcUvgtaBaDszy3bCoPaEdKj1wYcC1uy",
+   "tape_tokens_sold": 430387523833109.0,
+   "tape_sol_out": 236.824933772,
+   "chain_sol_from_sells": 236.81727285199997,
+   "txs_read": 68,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 430387523833109.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "8vzn22hHbBv8xLcakfivqhRJ1iC8yAkUtG5yA72TX9t9",
+   "source_is_creator": false,
+   "sample_net_sol": 236.815198772
+  },
+  {
+   "mint": "AnhG3PBWtJJLYFszBap311Gn1U19tjfxZRHz2DKn2wYm",
+   "seller": "G3zqDCvjMD21PD7S4i1mTuEUScNabsoU9p7wsoBx8v3V",
+   "tape_tokens_sold": 156710480192888.0,
+   "tape_sol_out": 246.651560787,
+   "chain_sol_from_sells": 246.651530087,
+   "txs_read": 18,
+   "tokens_in_by_kind": {
+    "bought": 20033480694275.0,
+    "created": 0.0,
+    "transfer": 68271697696766.0,
+    "other_in": 68405301801847.0
+   },
+   "main_transfer_source": "9zAWADf2cWdqJaco6VduFQYF6vxqTcyXzWoLnM7ziUoy",
+   "source_is_creator": false,
+   "sample_net_sol": 235.651513187
+  },
+  {
+   "mint": "8iN274BcQB5rWtbYphe6ZSJ14yap9iBRTvKbsS4Gpump",
+   "seller": "3RNSVua9rQC7EsmPrMD8iq1ukZxDumNPxAjZLLhkU4do",
+   "tape_tokens_sold": 441813525419718.0,
+   "tape_sol_out": 225.727927919,
+   "chain_sol_from_sells": 225.72295175899993,
+   "txs_read": 46,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 441813525419718.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "EohZ3NrUW3u3BrR35fr2aEqNxv54oJtHGs9KqjcNNz23",
+   "source_is_creator": false,
+   "sample_net_sol": 225.721437919
+  },
+  {
+   "mint": "3JVvKzW8pwkBCG6F6p8Ez9LjPoBVNPEDSFhhN2SYpump",
+   "seller": "913eg4kWMpifccqHX5xXH3iUiC7b7zSt1fpVU8DPvTEa",
+   "tape_tokens_sold": 434206401877253.0,
+   "tape_sol_out": 216.563137477,
+   "chain_sol_from_sells": 216.55255631700007,
+   "txs_read": 91,
+   "tokens_in_by_kind": {
+    "bought": 418661633128.0,
+    "created": 0.0,
+    "transfer": 433787740244125.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "3CPAHKcV1qo4JaC3mAeGwaXdkamWTccVzvW4S9DtYECW",
+   "source_is_creator": false,
+   "sample_net_sol": 216.370660914
+  },
+  {
+   "mint": "GzuzkvcvK486S8APod7rxJB8bRQjL391rQm6rrV7pump",
+   "seller": "Hxt9EwhxrP7mJBHxDi5SAaLEGEnx7Y1r9NGirWyRRtcs",
+   "tape_tokens_sold": 437276477630506.0,
+   "tape_sol_out": 215.821510247,
+   "chain_sol_from_sells": 215.81425248099995,
+   "txs_read": 70,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 437276477630506.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "CWGiEQbWY6dn5MXL7QbSQmdxWvKXyJ6fgMWzwkwrks9z",
+   "source_is_creator": false,
+   "sample_net_sol": 215.812365247
+  },
+  {
+   "mint": "6GX4a4L5eJj2iviAEkn4eRFzhdg7JwFkHXD3xwSby3ve",
+   "seller": "DbynwLzRgABk2K7ynT84291uu1E9SY7z5np2ALmcwWqT",
+   "tape_tokens_sold": 360500000000.0,
+   "tape_sol_out": 0.089534158,
+   "chain_sol_from_sells": 0.089534158,
+   "txs_read": 3,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 360500000000.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "B53eSFhaQqCsBTotcrupUsnAx1PcdtegaKQ1yEJE68nC",
+   "source_is_creator": true,
+   "sample_net_sol": 0.089480858
+  },
+  {
+   "mint": "A8FzDN4QMh319Vj6rxdLUkBiuwQs45M3RjjKdFG3pump",
+   "seller": "FJipi4Lis4CaQXsEnX1ZpGVX5AUSZCNmtTLx53tbc6bp",
+   "tape_tokens_sold": 396550000000.0,
+   "tape_sol_out": 0.011458669,
+   "chain_sol_from_sells": 0.011443669,
+   "txs_read": 6,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 396550000000.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "7q3VHoKEC2XjjfwRUdvDcn1jKkHM8BNABy7zaTbYPeLZ",
+   "source_is_creator": true,
+   "sample_net_sol": 0.011443669
+  },
+  {
+   "mint": "i38m6BZVSw73NHWQrk3PSaSwFNTP3QKJp7ETFZapump",
+   "seller": "AVbbLqAwVRPu8H4umRNryCbPDXHFukjb63UJLjkqr2b6",
+   "tape_tokens_sold": 360500000000.0,
+   "tape_sol_out": 0.010784396,
+   "chain_sol_from_sells": 0.010784396,
+   "txs_read": 3,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 360500000000.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "Gbxmq7PFeDquvVU8HugcikXAVgEb8q2a3JxPb1NZYsVD",
+   "source_is_creator": true,
+   "sample_net_sol": 0.010731096
+  },
+  {
+   "mint": "FdWGFhPwMU1mfuwY281JUACeiSguRRWkFY4T4EBbpump",
+   "seller": "FRr3H1VmVmHYNAtNPWqNSUfas4b9bvfbgoi1GkiKcyxz",
+   "tape_tokens_sold": 18832950960.0,
+   "tape_sol_out": 0.049788681,
+   "chain_sol_from_sells": 0.0,
+   "txs_read": 2,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 18832950960.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "J2NASYzwyNXiwmfk3gqQJrwd9UyxYBRGMi7y7W2iFPf4",
+   "source_is_creator": false,
+   "sample_net_sol": 0.044747663
+  },
+  {
+   "mint": "FugFXmXT5dP8fa594kWcj6xW1TrukiYxww1a1b94pump",
+   "seller": "4dKCbhPXYsEBrByPawe5TziihRjbLekJveHrmMcaXK6p",
+   "tape_tokens_sold": 396351824087.0,
+   "tape_sol_out": 0.01095984,
+   "chain_sol_from_sells": 0.01094484,
+   "txs_read": 4,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 396351824087.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "v9zsjohiVKmMqBa7PfTCgEvaz21z7BBiC9WG2cAFxQY",
+   "source_is_creator": true,
+   "sample_net_sol": 0.01094484
+  },
+  {
+   "mint": "AnhG3PBWtJJLYFszBap311Gn1U19tjfxZRHz2DKn2wYm",
+   "seller": "FtSboQ9t9siomQmBLyKw1uSN2MFiBEZzwAGQG7a8HWDu",
+   "tape_tokens_sold": 443072625698.0,
+   "tape_sol_out": 0.020647851,
+   "chain_sol_from_sells": 0.020579551,
+   "txs_read": 3,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 443072625698.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "91xosstkxdtMAuZVaayXYXqYnuN5vXsycwDdhZUzgxJg",
+   "source_is_creator": true,
+   "sample_net_sol": 0.020594551
+  },
+  {
+   "mint": "5oSizNM9NznfZVzWEYDVHFHTHSz7vHTUdLdU5eN7pump",
+   "seller": "6eDkSUVDZSk5WPJoNkJKi6xbF5KQQaazUMc5KFMFfkCd",
+   "tape_tokens_sold": 440611111111.0,
+   "tape_sol_out": 0.012206417,
+   "chain_sol_from_sells": 0.012151416,
+   "txs_read": 2,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 0.0,
+    "other_in": 440611111111.0
+   },
+   "main_transfer_source": null,
+   "source_is_creator": null,
+   "sample_net_sol": 0.012151416
+  },
+  {
+   "mint": "FugFXmXT5dP8fa594kWcj6xW1TrukiYxww1a1b94pump",
+   "seller": "H1EjkeVJ9YjZB87cEjMZXRAzYXiWGpZexcTHRjCNkpaX",
+   "tape_tokens_sold": 396351824087.0,
+   "tape_sol_out": 0.013125235,
+   "chain_sol_from_sells": 0.013110235,
+   "txs_read": 4,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 396351824087.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "v9zsjohiVKmMqBa7PfTCgEvaz21z7BBiC9WG2cAFxQY",
+   "source_is_creator": true,
+   "sample_net_sol": 0.013110235
+  },
+  {
+   "mint": "5CtYxchJRsJDDALsYzWwhZcgtvRCiuucaE8A7ckqpump",
+   "seller": "AKecsWRU2Kj1pKTgefZkb8tK3PL6XGw9DrYrLhYUW7Xd",
+   "tape_tokens_sold": 823897772326.0,
+   "tape_sol_out": 0.201568907,
+   "chain_sol_from_sells": 0.201513906,
+   "txs_read": 6,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 0.0,
+    "other_in": 823897772326.0
+   },
+   "main_transfer_source": null,
+   "source_is_creator": null,
+   "sample_net_sol": 0.201513906
+  },
+  {
+   "mint": "FugFXmXT5dP8fa594kWcj6xW1TrukiYxww1a1b94pump",
+   "seller": "3qvJQ2ZFHy8odeQ9kzkvGWqVVz262KnFCqhYJwyNf2Rw",
+   "tape_tokens_sold": 396351824087.0,
+   "tape_sol_out": 0.009120403,
+   "chain_sol_from_sells": 0.009100403,
+   "txs_read": 5,
+   "tokens_in_by_kind": {
+    "bought": 0.0,
+    "created": 0.0,
+    "transfer": 396351824087.0,
+    "other_in": 0.0
+   },
+   "main_transfer_source": "v9zsjohiVKmMqBa7PfTCgEvaz21z7BBiC9WG2cAFxQY",
+   "source_is_creator": true,
+   "sample_net_sol": 0.009100403
+  }
+ ],
+ "credits_total_h116_meter": 27690
+}

@@ -1,0 +1,20 @@
+"""H116 wallet list (PREREG_H116 §1): (group, address). ssssswdk is both in the post and owner-sent; listed once as P+O."""
+NAMED = [
+    ("P+O", "ssssswdk4RR8HqkE3uwUWzDbd6mXFTTPjcXBKNzQ57E"),
+    ("P", "STorreSu8X6yPLmiEScNHSGDinqV7j84hWjmvH9SPwk"),
+    ("P", "74mskj9W9pQBWWA7MsUtXv9k3bi7paqWXCoRRN62Eej6"),
+    ("P", "EJX629cpqnoa7jNRUBsFeevfPLxFWoa4KWWfsX7teLHr"),
+    ("P", "nnnPeUdKo9Sp2L29cn3hNDgCFutijnVMhuCRdEjiU9p"),
+    ("P", "8sdJqFe7PTrShD1X288K9JzRmrZXQpMtVZvevgwuEHkV"),
+    ("R", "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X"),
+    ("O", "omegoMAe1AMY5MFKQQr3JwXVy8F4eCvmBAfcpo8XAfq"),
+    ("O", "9pQQc1xyqwPzYdHztDHEYkgNucYWSQsZTrzNRzdCrRdN"),
+    ("O", "jmemehQbZXX7QqNE7Eyi81MdTZw6cEAT6TU4Kinwtru"),
+    ("O", "nnnahsyRCt7MiHC4CcJkRpfMxC1pGEtWHFyrR7Tt6hr"),
+    ("F-sssss", "sssssDdMNAWKingjpEojkTNdVuZrBe7FsJLaGtexe7d"),
+    ("F-sssss", "BUkpShoEWRiPckdFs3kzYGjBPfUhL6G39ufo84QeogPP"),
+    ("F-sssss", "77wS9zZHJ57AXR2QvkX8Fu8iqUPBbYvUnJ2irb36QyTG"),
+    ("F-jmemeh", "5LDGsDnHundrqunZ7b2nMYZ8qcnGq6wGx4iTsfzMQRxb"),
+    ("F-jmemeh", "7TFFwVMWvRDMVf6bH41xt94A424Qw5ab2g5x7cTiaL3V"),
+    ("F-jmemeh", "9jyJ52CynttW3EqncHN3tRho6dgAUdgiV4fBUPKFdAin"),
+]
